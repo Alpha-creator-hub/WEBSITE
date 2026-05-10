@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Only For You 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    overflow-y:auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px 10px;
+    background:linear-gradient(-45deg,#ff4f93,#ff85b3,#9b5cff,#5ecbff);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+    position:relative;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    width:100%;
+    max-width:430px;
+    padding:28px 18px;
+    border-radius:35px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(22px);
+    border:1px solid rgba(255,255,255,0.25);
+    box-shadow:
+    0 10px 40px rgba(0,0,0,0.18),
+    inset 0 0 20px rgba(255,255,255,0.08);
+    text-align:center;
+    color:white;
+    position:relative;
+    overflow:visible;
+}
+
+.big-heart{
+    position:absolute;
+    top:-25px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:90px;
+    color:#ff4f93;
+    text-shadow:
+    0 0 20px rgba(255,79,147,0.7),
+    0 0 45px rgba(255,79,147,0.5),
+    0 0 80px rgba(255,79,147,0.3);
+    animation:pulse 2s infinite;
+    z-index:10;
+}
+
+@keyframes pulse{
+    0%{
+        transform:translateX(-50%) scale(1);
+    }
+    50%{
+        transform:translateX(-50%) scale(1.08);
+    }
+    100%{
+        transform:translateX(-50%) scale(1);
+    }
+}
+
+.heading{
+    margin-top:50px;
+    font-size:28px;
+    font-weight:700;
+    text-shadow:0 0 12px rgba(255,255,255,0.5);
+}
+
+.banner-grid{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+.letter-card{
+    position:relative;
+    min-height:220px;
+    border-radius:25px;
+    overflow:hidden;
+    cursor:pointer;
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 5px 20px rgba(255,255,255,0.08);
+    transition:0.6s;
+    transform-style:preserve-3d;
+    color:#ec0b7c79;
+    font-weight:bold;
+    animation:floatCard 4s ease-in-out infinite;
+}
+
+.letter-card:hover{
+    transform:scale(1.03);
+}
+
+.letter-card:nth-child(2){
+    animation-delay:1s;
+}
+
+.letter-card:nth-child(3){
+    animation-delay:2s;
+}
+
+.letter-card:nth-child(4){
+    animation-delay:3s;
+}
+
+@keyframes floatCard{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+.letter-front,
+.letter-message{
+
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:15px;
+    text-align:center;
+    backface-visibility:hidden;
+    transition:0.6s;
+    border-radius:25px;
+}
+
+.letter-front{
+    font-size:18px;
+    font-weight:600;
+    background:rgba(255,255,255,0.08);
+    color:white;
+}
+
+.letter-message{
+    background:rgba(255,255,255,0.18);
+    transform:rotateY(180deg);
+    line-height:1.6;
+    font-size:13px;
+    color:rgba(223, 6, 6, 0.568);
+}
+
+.letter-card.open .letter-front{
+    transform:rotateY(180deg);
+}
+
+.letter-card.open .letter-message{
+    transform:rotateY(0deg);
+}
+
+.next-btn{
+    margin-top:28px;
+    padding:13px 34px;
+    border:none;
+    border-radius:40px;
+    background:white;
+    color:#ff4f93;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 5px 20px rgba(255,255,255,0.4);
+}
+
+.next-btn:hover{
+    transform:scale(1.08);
+}
+
+.hearts{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.hearts span{
+    position:absolute;
+    color:white;
+    opacity:0.7;
+    animation:float linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh) rotate(0deg);
+    }
+    to{
+        transform:translateY(-120vh) rotate(360deg);
+    }
+}
+
+.balloons{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.balloon{
+    position:absolute;
+    bottom:-120px;
+    cursor:pointer;
+    animation:floatUp linear forwards;
+}
+
+.balloon span{
+    font-size:45px;
+    filter:drop-shadow(0 0 10px rgba(255,255,255,0.5));
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-130vh);
+    }
+}
+
+.popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.25);
+    padding:20px 35px;
+    border-radius:25px;
+    color:white;
+    font-size:22px;
+    font-weight:600;
+    z-index:9999;
+    transition:0.3s;
+}
+
+.popup.show{
+    transform:translate(-50%,-50%) scale(1);
+}
+
+.page-enter{
+    animation:pageEnter 1s ease;
+}
+
+@keyframes pageEnter{
+
+    from{
+        opacity:0;
+        transform:translateX(80px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+img{
+    max-width:100%;
+}
+
+@media(max-width:480px){
+
+    .banner-grid{
+        grid-template-columns:1fr;
+    }
+
+    .heading{
+        font-size:24px;
+    }
+
+    .letter-card{
+        min-height:190px;
+    }
+
+    .letter-message{
+        font-size:12px;
+    }
+
+    .next-btn{
+        font-size:15px;
+        padding:11px 22px;
+    }
+}
+
+</style>
+</head>
+
+<body class="page-enter">
+
+<div class="hearts"></div>
+
+<div class="balloons"></div>
+
+<div class="popup" id="popup">
+    Loves You 💖
+</div>
+
+<div class="container">
+
+    <div class="big-heart">
+        ❤
+    </div>
+
+    <div class="heading">
+        Only For You ✨
+    </div>
+
+    <div class="banner-grid">
+
+        <div class="letter-card" onclick="openLetter(this)">
+            <div class="letter-front">
+                ✉️ Open Me
+            </div>
+
+            <div class="letter-message">
+                Tum mil gae to or kya chahiye, zindagi bhar tumhara sath chahiye. Kabhi khafa na hona meri baato se, mujhe bas tumhara hi sath chahiye ✨
+            </div>
+        </div>
+
+        <div class="letter-card" onclick="openLetter(this)">
+            <div class="letter-front">
+                💌 Tap Here
+            </div>
+
+            <div class="letter-message">
+                Tum ho to or kya chahiye 💖<br>
+                Ki tum ho to or kya chahiye 💝<br>
+                Puri duniya aa jaye,<br>
+                mujhe to bas tum chahiye ✨
+            </div>
+        </div>
+
+        <div class="letter-card" onclick="openLetter(this)">
+            <div class="letter-front">
+                💝 Open It
+            </div>
+
+            <div class="letter-message">
+                Khoon me tere mitti 😂<br>
+                Mitti me tera khoon 😂<br>
+                Khoon me tere mitti 😂<br>
+                Mitti me tera khoon 😂 <br>
+                Upar suraj niche garmi,<br>
+                abhi baki hai May aur June 🤣
+            </div>
+        </div>
+
+        <div class="letter-card" onclick="openLetter(this)">
+            <div class="letter-front">
+                💖 One More
+            </div>
+
+            <div class="letter-message">
+                Chandi sona ek taraf ✨<br>
+                Tera hona ek taraf 💖<br>
+                Ek taraf hai teri aankhein,<br>
+                jadu tona ek taraf 💕
+            </div>
+        </div>
+
+    </div>
+
+    <button class="next-btn" onclick="nextPage()">
+        Next ✨
+    </button>
+
+</div>
+
+<script>
+
+function nextPage(){
+    window.location.href = "third.html";
+}
+
+const hearts = document.querySelector(".hearts");
+
+for(let i=0;i<35;i++){
+
+    const heart = document.createElement("span");
+
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random()*100 + "%";
+
+    heart.style.fontSize = (15 + Math.random()*30) + "px";
+
+    heart.style.animationDuration = (5 + Math.random()*10) + "s";
+
+    hearts.appendChild(heart);
+}
+
+const balloonContainer = document.querySelector(".balloons");
+
+const loveMessages = [
+    "Loves You 💖",
+    "You Are Cute ✨",
+    "Princess Energy 👑",
+    "Beautiful Smile 🌸",
+    "Made With Love 💕",
+    "Someone Likes You 🥺"
+];
+
+function createBalloon(){
+
+    const balloon = document.createElement("div");
+
+    balloon.classList.add("balloon");
+
+    balloon.innerHTML = `<span>💖</span>`;
+
+    balloon.style.left = Math.random()*100 + "%";
+
+    balloon.style.animationDuration = (8 + Math.random()*5) + "s";
+
+    balloon.addEventListener("click", ()=>{
+
+        showPopup(
+            loveMessages[
+                Math.floor(Math.random()*loveMessages.length)
+            ]
+        );
+
+        balloon.remove();
+    });
+
+    balloonContainer.appendChild(balloon);
+
+    setTimeout(()=>{
+        balloon.remove();
+    },13000);
+}
+
+setInterval(createBalloon,1200);
+
+function showPopup(message){
+
+    const popup = document.getElementById("popup");
+
+    popup.innerHTML = message;
+
+    popup.classList.add("show");
+
+    setTimeout(()=>{
+        popup.classList.remove("show");
+    },1800);
+}
+
+function openLetter(card){
+
+    card.classList.toggle("open");
+}
+
+</script>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+
+import {
+    getFirestore,
+    collection,
+    addDoc
+}
+from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+
+const firebaseConfig = {
+
+    apiKey: "AIzaSyAsxHm_7GbUG_CHCth4-O0kEHC2D-8Sbho",
+
+    authDomain: "web-dev-11d68.firebaseapp.com",
+
+    projectId: "web-dev-11d68",
+
+    storageBucket: "web-dev-11d68.firebasestorage.app",
+
+    messagingSenderId: "839936174453",
+
+    appId: "1:839936174453:web:34c79edd3242361a9b4b3c",
+
+    measurementId: "G-LPDP9ZN51J"
+};
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+async function trackEvent(action){
+
+    try{
+
+        await addDoc(
+            collection(db,"websiteTracking"),
+            {
+                action: action,
+                time: new Date().toISOString()
+            }
+        );
+
+    }catch(error){
+
+        console.log(error);
+    }
+}
+
+window.onload = function(){
+
+    trackEvent("Opened Second Page");
+}
+
+</script>
+
+</body>
+</html>

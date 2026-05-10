@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just For You 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    overflow-y:auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px 12px;
+    background:linear-gradient(-45deg,#ff5ea8,#ff9cc7,#b07cff,#7ad7ff);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+    position:relative;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    width:100%;
+    max-width:430px;
+    padding:28px 20px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.25);
+    text-align:center;
+    color:white;
+    position:relative;
+    box-shadow:
+    0 10px 40px rgba(0,0,0,0.18),
+    inset 0 0 20px rgba(255,255,255,0.08);
+}
+
+.circle{
+    width:100px;
+    height:100px;
+    margin:auto;
+    border-radius:50%;
+    background:rgba(255,255,255,0.12);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:55px;
+    box-shadow:
+    0 0 25px rgba(255,255,255,0.35),
+    inset 0 0 15px rgba(255,255,255,0.15);
+
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.07);
+    }
+    100%{
+        transform:scale(1);
+    }
+}
+
+.heading{
+    margin-top:20px;
+    font-size:30px;
+    font-weight:700;
+    text-shadow:0 0 12px rgba(255,255,255,0.5);
+}
+
+.message{
+    margin-top:20px;
+    padding:20px;
+    border-radius:22px;
+    background:rgba(204,6,6,0.35);
+    line-height:1.8;
+    font-size:15px;
+    box-shadow:0 5px 25px rgba(255,255,255,0.08);
+}
+
+.next-btn{
+    margin-top:22px;
+    padding:13px 30px;
+    border:none;
+    border-radius:40px;
+    background:white;
+    color:#88125b;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.next-btn:hover{
+    transform:scale(1.08);
+}
+
+.hearts{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.hearts span{
+    position:absolute;
+    color:white;
+    opacity:0.7;
+    animation:float linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh) rotate(0deg);
+    }
+    to{
+        transform:translateY(-120vh) rotate(360deg);
+    }
+}
+
+.balloons{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.balloon{
+    position:absolute;
+    bottom:-120px;
+    cursor:pointer;
+    animation:floatUp linear forwards;
+}
+
+.balloon span{
+    font-size:40px;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-130vh);
+    }
+}
+
+.popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.25);
+    padding:18px 28px;
+    border-radius:25px;
+    color:white;
+    font-size:20px;
+    font-weight:600;
+    z-index:9999;
+    transition:0.3s;
+    text-align:center;
+}
+
+.popup.show{
+    transform:translate(-50%,-50%) scale(1);
+}
+
+.back-btn{
+    position:fixed;
+    top:18px;
+    left:18px;
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.2);
+    color:white;
+    font-size:24px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    z-index:9999;
+}
+
+.secret-btn{
+    margin-top:18px;
+    padding:10px 18px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.15);
+    border:1px solid rgba(255,255,255,0.2);
+    color:white;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.secret-popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(8px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    pointer-events:none;
+    transition:0.4s;
+    z-index:99999;
+    padding:15px;
+}
+
+.secret-popup.show{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.secret-box{
+    width:100%;
+    max-width:340px;
+    padding:28px 20px;
+    border-radius:28px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.2);
+    text-align:center;
+    color:white;
+    position:relative;
+}
+
+.secret-box input{
+    width:100%;
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:15px;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    font-size:15px;
+    margin-top:15px;
+}
+
+.secret-box button{
+    margin-top:18px;
+    padding:12px 26px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4f93;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.secret-message{
+    margin-top:20px;
+    display:none;
+    line-height:1.8;
+    font-size:15px;
+}
+
+.close-secret{
+    position:absolute;
+    top:12px;
+    right:16px;
+    font-size:24px;
+    cursor:pointer;
+}
+
+@media(max-width:480px){
+
+    .heading{
+        font-size:26px;
+    }
+
+    .message{
+        font-size:14px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="back-btn" onclick="goBack()">
+←
+</div>
+
+<div class="balloons"></div>
+
+<div class="popup" id="popup">
+Loves You 💖
+</div>
+
+<div class="hearts"></div>
+
+<div class="container">
+
+<div class="circle">
+💖
+</div>
+
+<div class="secret-btn" onclick="openSecret()">
+🔒 Secret Message
+</div>
+
+<div class="secret-popup" id="secretPopup">
+
+<div class="secret-box">
+
+<div class="close-secret" onclick="closeSecret()">
+✕
+</div>
+
+<h2>Enter Your DOB 🎂</h2>
+
+<input type="text" id="dobInput" placeholder="DD/MM/YYYY">
+
+<button onclick="checkDOB()">
+Open Secret 💖
+</button>
+
+<div class="secret-message" id="secretMessage">
+
+Thanks For Accepting Me 💖✨<br>
+You just made my life special 🌸
+
+</div>
+
+</div>
+
+</div>
+
+<div class="heading">
+Just For You ✨
+</div>
+
+<div class="message">
+
+Dukh dard musibat har jagah aap mere sath ho fir bhi ek andheri si raat ho ky aap is andheri raat ka ujala banegi do kadam duur hi sahi kam se kam mere sath to chalogi agar mere sath chaolgi to mujhe ehsaas bhi hoga kabhi ye sapna sach me aabhas bhi hoga sapne or sach ko chod ke me ye baat chahta hu bohot din hoge aapse door rehte rehte ab aapka sath chahta hu 💖
+</div>
+
+<button class="next-btn" onclick="nextPage()">
+Next ✨
+</button>
+
+</div>
+
+<script>
+
+function nextPage(){
+window.location.href = "fourth.html";
+}
+
+function goBack(){
+window.location.href = "second.html";
+}
+
+function openSecret(){
+
+document
+.getElementById("secretPopup")
+.classList.add("show");
+}
+
+function closeSecret(){
+
+document
+.getElementById("secretPopup")
+.classList.remove("show");
+}
+
+const hearts = document.querySelector(".hearts");
+
+for(let i=0;i<30;i++){
+
+const heart = document.createElement("span");
+
+heart.innerHTML = "❤";
+
+heart.style.left = Math.random()*100 + "%";
+
+heart.style.fontSize = (15 + Math.random()*25) + "px";
+
+heart.style.animationDuration = (5 + Math.random()*10) + "s";
+
+hearts.appendChild(heart);
+}
+
+const balloonContainer = document.querySelector(".balloons");
+
+const loveMessages = [
+"Loves You 💖",
+"You Are Special ✨",
+"Cutest Smile 🌸",
+"Forever Cute 💕"
+];
+
+function createBalloon(){
+
+const balloon = document.createElement("div");
+
+balloon.classList.add("balloon");
+
+balloon.innerHTML = `<span>💖</span>`;
+
+balloon.style.left = Math.random()*100 + "%";
+
+balloon.style.animationDuration = (8 + Math.random()*5) + "s";
+
+balloon.addEventListener("click", ()=>{
+
+showPopup(
+loveMessages[
+Math.floor(Math.random()*loveMessages.length)
+]
+);
+
+balloon.remove();
+});
+
+balloonContainer.appendChild(balloon);
+
+setTimeout(()=>{
+balloon.remove();
+},13000);
+}
+
+setInterval(createBalloon,1200);
+
+function showPopup(message){
+
+const popup = document.getElementById("popup");
+
+popup.innerHTML = message;
+
+popup.classList.add("show");
+
+setTimeout(()=>{
+popup.classList.remove("show");
+},1800);
+}
+
+</script>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+
+import {
+getFirestore,
+collection,
+addDoc
+}
+from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+
+const firebaseConfig = {
+
+apiKey: "AIzaSyAsxHm_7GbUG_CHCth4-O0kEHC2D-8Sbho",
+
+authDomain: "web-dev-11d68.firebaseapp.com",
+
+projectId: "web-dev-11d68",
+
+storageBucket: "web-dev-11d68.firebasestorage.app",
+
+messagingSenderId: "839936174453",
+
+appId: "1:839936174453:web:34c79edd3242361a9b4b3c",
+
+measurementId: "G-LPDP9ZN51J"
+};
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+window.checkDOB = async function(){
+
+const dob =
+document.getElementById("dobInput").value;
+
+if(dob.trim() !== ""){
+
+try{
+
+await addDoc(
+collection(db,"date_of_birth"),
+{
+dob: dob,
+time: new Date().toISOString()
+}
+);
+
+document
+.getElementById("secretMessage")
+.style.display = "block";
+
+document
+.getElementById("dobInput")
+.value = "";
+
+}catch(error){
+
+console.log(error);
+}
+}
+}
+window.onload = function(){
+
+    trackEvent("Opened Third Page");
+}
+</script>
+
+</body>
+</html>

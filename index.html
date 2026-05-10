@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    overflow-y:auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:25px 12px;
+    background:linear-gradient(-45deg,#ff4f93,#ff85b3,#9b5cff,#5ecbff);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+    position:relative;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+.stars span{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{
+        opacity:0.2;
+        transform:scale(1);
+    }
+    to{
+        opacity:1;
+        transform:scale(1.8);
+    }
+}
+
+.container{
+    width:100%;
+    max-width:430px;
+    padding:70px 18px 35px;
+    border-radius:35px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(22px);
+    border:1px solid rgba(255,255,255,0.25);
+    box-shadow:
+    0 10px 40px rgba(0,0,0,0.18),
+    inset 0 0 20px rgba(255,255,255,0.08);
+    text-align:center;
+    color:white;
+    position:relative;
+}
+
+.top-text{
+    font-size:30px;
+    font-weight:700;
+    margin-bottom:25px;
+    letter-spacing:2px;
+}
+
+.heart-box{
+    width:min(230px,60vw);
+    height:min(239px,60vw);
+    margin:auto;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.heart-box::before{
+    content:"❤";
+    position:absolute;
+    font-size:220px;
+    color:#ff2e7a;
+    text-shadow:
+    0 0 20px rgba(255,46,122,0.7),
+    0 0 50px rgba(255,46,122,0.5),
+    0 0 90px rgba(255,46,122,0.3);
+    animation:pulseHeart 2s infinite;
+}
+
+@keyframes pulseHeart{
+    0%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.08);
+    }
+    100%{
+        transform:scale(1);
+    }
+}
+
+.heart-text{
+    position:relative;
+    z-index:2;
+    font-size:clamp(16px,4vw,24px);
+    font-weight:700;
+    line-height:1.6;
+    color:white;
+    text-align:center;
+    text-shadow:
+    0 0 10px rgba(255,255,255,0.9),
+    0 0 25px rgba(255,255,255,0.5);
+}
+
+.question{
+    margin-top:35px;
+    font-size:24px;
+    font-weight:600;
+    color:#fff5fa;
+}
+
+.buttons{
+    margin-top:25px;
+    position:relative;
+    height:140px;
+    width:100%;
+}
+
+button{
+    border:none;
+    padding:12px 24px;
+    border-radius:40px;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    position:absolute;
+}
+
+.yes{
+    background:white;
+    color:#ff4f93;
+    left:18%;
+    top:20px;
+    box-shadow:0 5px 20px rgba(255,255,255,0.4);
+}
+
+.no{
+    background:#ff4f93;
+    color:white;
+    left:55%;
+    top:20px;
+    box-shadow:0 5px 20px rgba(255,79,147,0.4);
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+.bottom{
+    margin-top:35px;
+    font-size:18px;
+    opacity:0.9;
+    box-shadow:0 5px 20px rgba(255, 23, 15, 0.507);
+    background:#ff2e7a;
+    padding:12px;
+    border-radius:20px;
+}
+
+.floating-hearts{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.floating-hearts span{
+    position:absolute;
+    color:white;
+    font-size:20px;
+    animation:float linear infinite;
+    opacity:0.7;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+.balloons{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.balloon{
+    position:absolute;
+    bottom:-120px;
+    cursor:pointer;
+    animation:floatUp linear forwards;
+    user-select:none;
+}
+
+.balloon span{
+    font-size:45px;
+    filter:drop-shadow(0 0 10px rgba(255,255,255,0.5));
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-130vh);
+    }
+}
+
+.popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.25);
+    padding:20px 35px;
+    border-radius:25px;
+    color:white;
+    font-size:22px;
+    font-weight:600;
+    z-index:9999;
+    box-shadow:0 10px 35px rgba(0,0,0,0.2);
+    transition:0.3s;
+    text-align:center;
+}
+
+.popup.show{
+    transform:translate(-50%,-50%) scale(1);
+}
+
+.page-enter{
+    animation:pageEnter 1s ease;
+}
+
+@keyframes pageEnter{
+
+    from{
+        opacity:0;
+        transform:translateX(80px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+img{
+    max-width:100%;
+}
+
+@media(max-width:480px){
+
+    .top-text{
+        font-size:24px;
+    }
+
+    .question{
+        font-size:20px;
+    }
+
+    button{
+        font-size:15px;
+        padding:11px 20px;
+    }
+
+    .yes{
+        left:12%;
+    }
+
+    .no{
+        left:56%;
+    }
+
+    .bottom{
+        font-size:15px;
+    }
+}
+
+</style>
+</head>
+
+<body class="page-enter">
+
+<div class="balloons"></div>
+
+<div class="popup" id="popup">
+    Loves You 💖
+</div>
+
+<div class="stars"></div>
+
+<div class="floating-hearts"></div>
+
+<div class="container">
+
+    <div class="top-text">
+        For You 💖
+    </div>
+
+    <div class="heart-box">
+        <div class="heart-text">
+            Will You Make<br>
+            My World<br>
+            Beautiful ✨
+        </div>
+    </div>
+
+    <div class="question">
+        Did You Love Me? 💕
+    </div>
+
+    <div class="buttons">
+
+        <button class="yes" onclick="celebrate()">
+            Yes 💖
+        </button>
+
+        <button class="no" id="noBtn">
+            No 🥺
+        </button>
+
+    </div>
+
+    <div class="bottom">
+        From Akhil Kashyap ✨
+    </div>
+
+</div>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+function moveButton(){
+
+    const container = document.querySelector(".buttons");
+
+    const maxX = container.clientWidth - 120;
+    const maxY = container.clientHeight - 60;
+
+    const x = Math.floor(Math.random() * maxX);
+    const y = Math.floor(Math.random() * maxY);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+const stars = document.querySelector(".stars");
+
+for(let i=0;i<80;i++){
+
+    const star = document.createElement("span");
+
+    star.style.left = Math.random()*100 + "%";
+    star.style.top = Math.random()*100 + "%";
+
+    star.style.animationDuration = (1 + Math.random()*3) + "s";
+
+    stars.appendChild(star);
+}
+
+const hearts = document.querySelector(".floating-hearts");
+
+for(let i=0;i<25;i++){
+
+    const heart = document.createElement("span");
+
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random()*100 + "%";
+
+    heart.style.fontSize = (15 + Math.random()*25) + "px";
+
+    heart.style.animationDuration = (5 + Math.random()*10) + "s";
+
+    hearts.appendChild(heart);
+}
+
+const balloonContainer = document.querySelector(".balloons");
+
+const loveMessages = [
+    "Loves You 💖",
+    "You Are Special ✨",
+    "Cutest Smile 🌸",
+    "Forever Cute 💕",
+    "Made With Love 💫",
+    "You Look Beautiful 💖",
+    "Someone Likes You 🥺",
+    "Princess Energy 👑"
+];
+
+function createBalloon(){
+
+    const balloon = document.createElement("div");
+
+    balloon.classList.add("balloon");
+
+    balloon.innerHTML = `<span>💖</span>`;
+
+    balloon.style.left = Math.random()*100 + "%";
+
+    balloon.style.animationDuration = (8 + Math.random()*5) + "s";
+
+    balloon.style.fontSize = (30 + Math.random()*25) + "px";
+
+    balloon.addEventListener("click", ()=>{
+
+        showPopup(
+            loveMessages[
+                Math.floor(Math.random()*loveMessages.length)
+            ]
+        );
+
+        balloon.remove();
+    });
+
+    balloonContainer.appendChild(balloon);
+
+    setTimeout(()=>{
+        balloon.remove();
+    },13000);
+}
+
+setInterval(createBalloon,1200);
+
+function showPopup(message){
+
+    const popup = document.getElementById("popup");
+
+    popup.innerHTML = message;
+
+    popup.classList.add("show");
+
+    setTimeout(()=>{
+        popup.classList.remove("show");
+    },1800);
+}
+
+function celebrate(){
+
+    for(let i=0;i<80;i++){
+
+        const confetti = document.createElement("div");
+
+        confetti.innerHTML = "💖";
+
+        confetti.style.position = "fixed";
+        confetti.style.left = Math.random()*100 + "vw";
+        confetti.style.top = "-20px";
+        confetti.style.fontSize = (15 + Math.random()*25) + "px";
+        confetti.style.zIndex = "9999";
+        confetti.style.transition = "3s linear";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(()=>{
+            confetti.style.top = "110vh";
+        },100);
+
+        setTimeout(()=>{
+            confetti.remove();
+        },3000);
+    }
+
+    setTimeout(()=>{
+        window.location.href = "second.html";
+    },1500);
+}
+
+</script>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+
+import {
+    getFirestore,
+    collection,
+    addDoc
+}
+from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+
+const firebaseConfig = {
+
+    apiKey: "AIzaSyAsxHm_7GbUG_CHCth4-O0kEHC2D-8Sbho",
+
+    authDomain: "web-dev-11d68.firebaseapp.com",
+
+    projectId: "web-dev-11d68",
+
+    storageBucket: "web-dev-11d68.firebasestorage.app",
+
+    messagingSenderId: "839936174453",
+
+    appId: "1:839936174453:web:34c79edd3242361a9b4b3c",
+
+    measurementId: "G-LPDP9ZN51J"
+};
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+async function trackEvent(action){
+
+    try{
+
+        await addDoc(
+            collection(db,"websiteTracking"),
+            {
+                action: action,
+                time: new Date().toISOString()
+            }
+        );
+
+    }catch(error){
+
+        console.log(error);
+    }
+}
+
+window.onload = function(){
+
+    trackEvent("Opened First Page");
+}
+
+</script>
+
+</body>
+</html>

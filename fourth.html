@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    overflow-y:auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px 12px;
+    background:linear-gradient(-45deg,#ff7eb3,#ffb6d9,#b892ff,#8be4ff);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+    position:relative;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    width:100%;
+    max-width:430px;
+    padding:28px 20px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.25);
+    text-align:center;
+    color:white;
+    box-shadow:
+    0 10px 40px rgba(0,0,0,0.18),
+    inset 0 0 20px rgba(255,255,255,0.08);
+}
+
+.icon-box{
+    width:110px;
+    height:110px;
+    margin:auto;
+    border-radius:30px;
+    background:rgba(255,255,255,0.12);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:55px;
+    box-shadow:
+    0 0 25px rgba(255,255,255,0.35),
+    inset 0 0 15px rgba(255,255,255,0.15);
+
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+.heading{
+    margin-top:22px;
+    font-size:34px;
+    font-weight:700;
+    text-shadow:0 0 12px rgba(255,255,255,0.5);
+}
+
+.message{
+    margin-top:22px;
+    padding:20px;
+    border-radius:22px;
+    background:rgba(173, 7, 151, 0.35);
+    border:1px solid rgba(255,255,255,0.18);
+    line-height:1.8;
+    font-size:15px;
+    box-shadow:0 5px 25px rgba(255,255,255,0.08);
+    color: #e90909a8;
+}
+
+.below{
+    margin-top:22px;
+    font-size:20px;
+    font-weight:700;
+    opacity:1;
+    color: #c5151585;
+    font-weight: bold;
+}
+
+.bottom{
+    margin-top:20px;
+    font-size:16px;
+    color: rgb(223, 8, 97);
+    line-height:1.8;
+    font-weight:600;
+    opacity:1;
+    font-weight: bolder;
+}
+
+.sparkles{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.sparkles span{
+    position:absolute;
+    color:white;
+    animation:spark linear infinite;
+    opacity:0.8;
+}
+
+@keyframes spark{
+    from{
+        transform:translateY(100vh) rotate(0deg);
+    }
+    to{
+        transform:translateY(-120vh) rotate(360deg);
+    }
+}
+
+.balloons{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.balloon{
+    position:absolute;
+    bottom:-120px;
+    cursor:pointer;
+    animation:floatUp linear forwards;
+    user-select:none;
+}
+
+.balloon span{
+    font-size:40px;
+    filter:drop-shadow(0 0 10px rgba(255,255,255,0.5));
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-130vh);
+    }
+}
+
+.popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.25);
+    padding:18px 30px;
+    border-radius:25px;
+    color:white;
+    font-size:20px;
+    font-weight:600;
+    z-index:9999;
+    box-shadow:0 10px 35px rgba(0,0,0,0.2);
+    transition:0.3s;
+    text-align:center;
+}
+
+.popup.show{
+    transform:translate(-50%,-50%) scale(1);
+}
+
+.page-enter{
+    animation:pageEnter 1s ease;
+}
+
+@keyframes pageEnter{
+
+    from{
+        opacity:0;
+        transform:translateX(80px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+.back-btn{
+    position:fixed;
+    top:18px;
+    left:18px;
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.2);
+    color:white;
+    font-size:24px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    z-index:9999;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    transform:scale(1.08);
+}
+
+.contact-btn{
+    position:fixed;
+    top:18px;
+    right:18px;
+    padding:10px 18px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.2);
+    color:white;
+    cursor:pointer;
+    z-index:9999;
+    transition:0.3s;
+    font-weight:600;
+    font-size:14px;
+}
+
+.contact-btn:hover{
+    transform:scale(1.05);
+}
+
+.contact-popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(8px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    pointer-events:none;
+    transition:0.4s;
+    z-index:99999;
+    padding:15px;
+}
+
+.contact-popup.show{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.contact-box{
+    position:relative;
+    width:100%;
+    max-width:360px;
+    padding:28px 20px;
+    border-radius:28px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.2);
+    text-align:center;
+    color:white;
+}
+
+.close-contact{
+    position:absolute;
+    top:12px;
+    right:16px;
+    font-size:24px;
+    cursor:pointer;
+}
+
+.insta-btn{
+    display:block;
+    margin:18px auto;
+    padding:12px;
+    border-radius:30px;
+    background:white;
+    color:#ff4f93;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.contact-box textarea{
+    width:100%;
+    height:100px;
+    border:none;
+    outline:none;
+    resize:none;
+    border-radius:18px;
+    padding:15px;
+    margin-top:12px;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    font-size:15px;
+}
+
+.contact-box textarea::placeholder{
+    color:#eee;
+}
+
+.contact-box button{
+    margin-top:18px;
+    padding:12px 26px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4f93;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.message-list{
+    margin-top:18px;
+    max-height:180px;
+    overflow:auto;
+    text-align:left;
+}
+
+.message-item{
+    position:relative;
+    background:rgba(255,255,255,0.12);
+    padding:12px;
+    border-radius:15px;
+    margin-bottom:10px;
+    line-height:1.6;
+    padding-right:38px;
+}
+
+.delete-msg{
+    position:absolute;
+    top:10px;
+    right:12px;
+    cursor:pointer;
+    font-size:18px;
+    color:white;
+}
+
+@media(max-width:480px){
+
+    .heading{
+        font-size:28px;
+    }
+
+    .message{
+        font-size:14px;
+    }
+
+    .below{
+        font-size:18px;
+    }
+
+    .bottom{
+        font-size:14px;
+    }
+
+    .icon-box{
+        width:95px;
+        height:95px;
+        font-size:50px;
+    }
+}
+
+</style>
+</head>
+
+<body class="page-enter">
+
+<div class="contact-btn" onclick="openContact()">
+    Contact 💌
+</div>
+
+<div class="back-btn" onclick="goBack()">
+    ←
+</div>
+
+<div class="balloons"></div>
+
+<div class="popup" id="popup">
+    Loves You 💖
+</div>
+
+<div class="sparkles"></div>
+
+<div class="container">
+
+    <div class="icon-box">
+        ✨
+    </div>
+
+    <div class="heading">
+        Thank You 💖
+    </div>
+
+    <div class="message">
+        Thank you for taking your time to read all this.<br>
+        I will do everything to happy you 💫 ,<br>
+
+    </div>
+
+    <div class="below">
+        YOU ARE SO SPECIAL FOR ME 💖
+    </div>
+
+    <div class="bottom">
+        Made By Akhil Kashyap ✨ <br>
+        I Love You So Much 💕
+    </div>
+
+</div>
+
+<div class="contact-popup" id="contactPopup">
+
+    <div class="contact-box">
+
+        <div class="close-contact" onclick="closeContact()">
+            ✕
+        </div>
+
+        <h2>Contact Me 💖</h2>
+
+        <a
+        href="https://www.instagram.com/its_akhu_2612"
+        target="_blank"
+        class="insta-btn">
+
+            Instagram ✨
+
+        </a>
+
+        <textarea
+        id="userMessage"
+        placeholder="Write something..."></textarea>
+
+        <button onclick="sendMessage()">
+            Send Message 💌
+        </button>
+
+        <div class="message-list" id="messageList"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+const sparkles = document.querySelector(".sparkles");
+
+for(let i=0;i<35;i++){
+
+    const sparkle = document.createElement("span");
+
+    sparkle.innerHTML = "✦";
+
+    sparkle.style.left = Math.random()*100 + "%";
+
+    sparkle.style.fontSize = (10 + Math.random()*25) + "px";
+
+    sparkle.style.animationDuration = (5 + Math.random()*10) + "s";
+
+    sparkles.appendChild(sparkle);
+}
+const balloonContainer = document.querySelector(".balloons");
+
+const loveMessages = [
+    "Loves You 💖",
+    "You Are Special ✨",
+    "Cutest Smile 🌸",
+    "Forever Cute 💕",
+    "Made With Love 💫",
+    "You Look Beautiful 💖",
+    "Someone Likes You 🥺",
+    "Princess Energy 👑"
+];
+
+function createBalloon(){
+
+    const balloon = document.createElement("div");
+
+    balloon.classList.add("balloon");
+
+    balloon.innerHTML = `<span>💖</span>`;
+
+    balloon.style.left = Math.random()*100 + "%";
+
+    balloon.style.animationDuration = (8 + Math.random()*5) + "s";
+
+    balloon.style.fontSize = (30 + Math.random()*25) + "px";
+
+    balloon.addEventListener("click", ()=>{
+
+        showPopup(
+            loveMessages[
+                Math.floor(Math.random()*loveMessages.length)
+            ]
+        );
+
+        balloon.remove();
+    });
+
+    balloonContainer.appendChild(balloon);
+
+    setTimeout(()=>{
+        balloon.remove();
+    },13000);
+}
+
+setInterval(createBalloon,1200);
+
+function showPopup(message){
+
+    const popup = document.getElementById("popup");
+
+    popup.innerHTML = message;
+
+    popup.classList.add("show");
+
+    setTimeout(()=>{
+        popup.classList.remove("show");
+    },1800);
+}
+function goBack(){
+    window.location.href = "third.html";
+}
+</script>
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+
+import {
+    getFirestore,
+    collection,
+    addDoc
+}
+from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+
+
+const firebaseConfig = {
+
+    apiKey: "AIzaSyAsxHm_7GbUG_CHCth4-O0kEHC2D-8Sbho",
+
+    authDomain: "web-dev-11d68.firebaseapp.com",
+
+    projectId: "web-dev-11d68",
+
+    storageBucket: "web-dev-11d68.firebasestorage.app",
+
+    messagingSenderId: "839936174453",
+
+    appId: "1:839936174453:web:34c79edd3242361a9b4b3c",
+
+    measurementId: "G-LPDP9ZN51J"
+};
+
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+window.onload = function(){
+
+    trackEvent("Opened Fourth Page");
+}
+async function trackEvent(action){
+
+    try{
+
+        await addDoc(
+            collection(db,"websiteTracking"),
+            {
+                action: action,
+                time: new Date().toISOString()
+            }
+        );
+
+    }catch(error){
+
+        console.log(error);
+    }
+}
+
+
+/* OPEN */
+
+window.openContact = function(){
+
+    document
+    .getElementById("contactPopup")
+    .classList.add("show");
+}
+
+
+/* CLOSE */
+
+window.closeContact = function(){
+
+    document
+    .getElementById("contactPopup")
+    .classList.remove("show");
+}
+
+
+/* SEND MESSAGE */
+
+window.sendMessage = async function(){
+
+    const input =
+    document.getElementById("userMessage");
+
+    const text = input.value;
+
+    if(text.trim() !== ""){
+
+        await addDoc(
+            collection(db,"messages"),
+            {
+                message:text,
+                time:new Date().toISOString()
+            }
+        );
+
+        const div =
+        document.createElement("div");
+
+        div.classList.add("message-item");
+
+        div.innerHTML = `
+
+    <span>${text}</span>
+
+    <div class="delete-msg"
+    onclick="this.parentElement.remove()">
+
+        ✕
+        
+    </div>
+`;
+
+        document
+        .getElementById("messageList")
+        .appendChild(div);
+
+        input.value = "";
+    }
+}
+
+</script>
+</body>
+</html>
